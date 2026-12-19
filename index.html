@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio Hanif</title>
+  <meta name="description" content="Portfolio Hanif Azka — programmer yang suka menciptakan solusi melalui kode." />
+  <meta name="theme-color" content="#050912" />
+  <meta property="og:title" content="Portfolio Hanif" />
+  <meta property="og:description" content="Portfolio Hanif Azka — programmer yang suka menciptakan solusi melalui kode." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23080d18'/%3E%3Ctext x='32' y='45' font-size='36' font-weight='800' text-anchor='middle' fill='%2340b2fe' font-family='Arial,sans-serif'%3EH%3C/text%3E%3C/svg%3E" />
+
+  <!-- Terapkan tema tersimpan sebelum halaman tampil (mencegah kedip) -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("theme");
+        if (saved === "light" || saved === "dark") document.documentElement.setAttribute("data-theme", saved);
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <a href="#main" class="skip-link">Lewati ke konten</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <header class="navbar" id="navbar">
+    <nav class="container nav-inner" aria-label="Navigasi utama">
+      <a href="#hero" class="logo">HANZ_ZKA</a>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#hero" class="active">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#gallery">Galeri</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <div class="nav-actions">
+        <div class="color-picker" role="group" aria-label="Pilih warna tema">
+          <button type="button" data-color="#0284c7" style="background:#0284c7" aria-label="Biru"></button>
+          <button type="button" data-color="#7c3aed" style="background:#7c3aed" aria-label="Ungu"></button>
+          <button type="button" data-color="#059669" style="background:#059669" aria-label="Hijau"></button>
+          <button type="button" data-color="#e11d48" style="background:#e11d48" aria-label="Merah muda"></button>
+          <button type="button" data-color="#ea580c" style="background:#ea580c" aria-label="Oranye"></button>
+        </div>
+
+        <button type="button" class="icon-btn theme-toggle" id="themeToggle" aria-label="Ganti ke mode terang" aria-pressed="false">
+          <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.5" />
+            <path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" />
+          </svg>
+          <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn hamburger" id="hamburger" aria-label="Buka menu" aria-expanded="false" aria-controls="navLinks">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- ===================== HERO ===================== -->
+    <section id="hero" class="hero">
+      <div class="hero-bg" aria-hidden="true">
+        <span class="blob b1"></span>
+        <span class="blob b2"></span>
+      </div>
+
+      <div class="container hero-grid">
+        <div class="avatar">
+          <img src="./images/gambar saya kece bener.jpg" alt="Foto Hanif" width="320" height="320" fetchpriority="high" />
+        </div>
+
+        <div class="hero-text">
+          <p class="intro-text">Hello, my name is</p>
+          <h1 class="hero-name">HANIF AZKA</h1>
+          <p class="hero-role">
+            <span class="typing" id="typing">Programmer</span><span class="caret" aria-hidden="true"></span>
+            <span class="sr-only">Programmer, Web Developer, UI Designer</span>
+          </p>
+          <p class="hero-desc">
+            Saya adalah seorang programmer yang suka menciptakan solusi melalui kode.
+            Bagi saya, ngoding bukan hanya kerja, tapi cara mengekspresikan ide dan memecahkan masalah.
+            Saya selalu berusaha belajar hal baru dan membuat karya yang bermanfaat.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary">Lihat Project</a>
+            <a href="#contact" class="btn btn-ghost">Hubungi Saya</a>
+          </div>
+
+          <div class="social-icons">
+            <a href="https://www.instagram.com/hnf_azka33/" target="_blank" rel="noopener noreferrer">INSTAGRAM</a>
+            <a href="https://www.youtube.com/@hanifazkaaa55" target="_blank" rel="noopener noreferrer">YOUTUBE</a>
+            <a href="https://wa.me/628902009481" target="_blank" rel="noopener noreferrer" data-wa>WHATSAPP</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ABOUT ===================== -->
+    <section id="about" class="section section--alt">
+      <div class="container about-grid">
+        <div class="about-text">
+          <h2 class="section-title">About Me</h2>
+          <div class="divider"></div>
+          <p>
+            I am a programmer who focuses on building modern and user-friendly web applications.
+            Besides coding, I also enjoy designing simple and elegant user interfaces.
+          </p>
+          <a href="#contact" class="btn btn-primary">Let's Talk!</a>
+        </div>
+
+        <div class="about-photo">
+          <img
+            src="./images/foto-about-baru.webp"
+            alt="Foto Saya"
+            width="360"
+            height="411"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SKILLS ===================== -->
+    <section id="skills" class="section">
+      <div class="container">
+        <header class="section-head">
+          <h2 class="section-title">My Skills</h2>
+          <div class="divider"></div>
+        </header>
+
+        <div class="skills-grid">
+          <div class="skill-card">
+            <div class="skill-icon" aria-hidden="true">&lt;/&gt;</div>
+            <h3>HTML</h3>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-icon" aria-hidden="true">🎨</div>
+            <h3>CSS &amp; Tailwind</h3>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-icon" aria-hidden="true">🐍</div>
+            <h3>Python</h3>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PROJECTS ===================== -->
+    <section id="projects" class="section section--alt">
+      <div class="container">
+        <header class="section-head">
+          <h2 class="section-title">My Project</h2>
+          <div class="divider"></div>
+        </header>
+
+        <div class="filters" role="group" aria-label="Filter project">
+          <button type="button" class="chip is-active" data-filter="all" aria-pressed="true">Semua</button>
+          <button type="button" class="chip" data-filter="it" aria-pressed="false">Project IT</button>
+          <button type="button" class="chip" data-filter="bahasa" aria-pressed="false">Project Bahasa</button>
+          <button type="button" class="chip" data-filter="kitab" aria-pressed="false">Project Kitab</button>
+          <button type="button" class="chip" data-filter="poster" aria-pressed="false">Poster &amp; Sertifikat</button>
+        </div>
+
+        <div class="project-grid" id="projectGrid">
+
+          <!-- ---- PROJECT IT YG SAYA BUAT ---- -->
+          <button type="button" class="project-card" data-category="it" data-open="it" aria-haspopup="dialog">
+            <span class="pc-body">
+              <span class="pc-icon" aria-hidden="true">💻</span>
+              <span class="pc-tag">Project IT</span>
+              <span class="pc-title">Project IT</span>
+              <span class="pc-desc">Lihat project IT saya secara langsung.</span>
+              <span class="pc-cta">Lihat detail <i aria-hidden="true">→</i></span>
+            </span>
+          </button>
+
+          <div class="project-card is-soon" data-category="it" aria-disabled="true">
+            <span class="pc-body">
+              <span class="pc-icon" aria-hidden="true">🌐</span>
+              <span class="pc-tag">Project IT</span>
+              <span class="pc-title">Slicing Project</span>
+              <span class="pc-desc">Segera hadir.</span>
+            </span>
+          </div>
+
+          <div class="project-card is-soon" data-category="it" aria-disabled="true">
+            <span class="pc-body">
+              <span class="pc-icon" aria-hidden="true">🌐</span>
+              <span class="pc-tag">Project IT</span>
+              <span class="pc-title">Profile Project</span>
+              <span class="pc-desc">Segera hadir.</span>
+            </span>
+          </div>
+
+          <div class="project-card is-soon" data-category="it" aria-disabled="true">
+            <span class="pc-body">
+              <span class="pc-icon" aria-hidden="true">🐍</span>
+              <span class="pc-tag">Project IT</span>
+              <span class="pc-title">Python Project</span>
+              <span class="pc-desc">Segera hadir.</span>
+            </span>
+          </div>
+
+          <!-- ---- PROJECT BAHASA YG SAYA BUAT ---- -->
+          <button type="button" class="project-card" data-category="bahasa" data-open="arab" aria-haspopup="dialog">
+            <span class="pc-body">
+              <span class="pc-icon" aria-hidden="true">🌐</span>
+              <span class="pc-tag">Bahasa</span>
+              <span class="pc-title">Video Bahasa Arab</span>
+              <span class="pc-desc">Kumpulan video project Bahasa Arab</span>
+              <span class="pc-cta">Lihat video <i aria-hidden="true">→</i></span>
+            </span>
+          </button>
+
+          <button type="button" class="project-card" data-category="bahasa" data-open="inggris" aria-haspopup="dialog">
+            <span class="pc-body">
+              <span class="pc-icon" aria-hidden="true">🌐</span>
+              <span class="pc-tag">Bahasa</span>
+              <span class="pc-title">Video Bahasa Inggris</span>
+              <span class="pc-desc">Kumpulan video project Bahasa Inggris</span>
+              <span class="pc-cta">Lihat video <i aria-hidden="true">→</i></span>
+            </span>
+          </button>
+
+          <!-- ---- PROJECT KITAB YANG SAYA BUAT ---- -->
+          <button type="button" class="project-card" data-category="kitab" data-open="aqidatuna" aria-haspopup="dialog">
+            <span class="pc-body">
+              <span class="pc-icon" aria-hidden="true">📘</span>
+              <span class="pc-tag">Kitab</span>
+              <span class="pc-title">Aqidatuna</span>
+              <span class="pc-desc">Kumpulan video project Aqidatuna</span>
+              <span class="pc-cta">Lihat video <i aria-hidden="true">→</i></span>
+            </span>
+          </button>
+
+          <button type="button" class="project-card" data-category="kitab" data-open="fathul" aria-haspopup="dialog">
+            <span class="pc-body">
+              <span class="pc-icon" aria-hidden="true">📗</span>
+              <span class="pc-tag">Kitab</span>
+              <span class="pc-title">Fathul Ali</span>
+              <span class="pc-desc">Kumpulan video project Fathul Ali</span>
+              <span class="pc-cta">Lihat video <i aria-hidden="true">→</i></span>
+            </span>
+          </button>
+
+          <button type="button" class="project-card" data-category="kitab" data-open="nabiyuna" aria-haspopup="dialog">
+            <span class="pc-body">
+              <span class="pc-icon" aria-hidden="true">📕</span>
+              <span class="pc-tag">Kitab</span>
+              <span class="pc-title">Nabiyuna</span>
+              <span class="pc-desc">Kumpulan video project Nabiyuna</span>
+              <span class="pc-cta">Lihat video <i aria-hidden="true">→</i></span>
+            </span>
+          </button>
+
+          <!-- ---- POSTER & SERTIFIKAT ---- -->
+          <button type="button" class="project-card" data-category="poster" data-open="poster" aria-haspopup="dialog">
+            <span class="pc-media">
+              <img class="pc-thumb" src="./images/poster tahajji.png" alt="" loading="lazy" decoding="async" />
+            </span>
+            <span class="pc-body">
+              <span class="pc-tag">Poster</span>
+              <span class="pc-title">Poster Tahajji</span>
+              <span class="pc-desc">Ini adalah foto poster tahajji qaidah samiriyah.</span>
+              <span class="pc-cta">Lihat foto <i aria-hidden="true">→</i></span>
+            </span>
+          </button>
+
+          <button type="button" class="project-card" data-category="poster" data-open="sertifikat-web" aria-haspopup="dialog">
+            <span class="pc-media">
+              <img class="pc-thumb" src="./images/sertifikat-web-development.webp" alt="Sertifikat Dasar Web Development" loading="lazy" decoding="async" />
+            </span>
+
+            <span class="pc-body">
+              <span class="pc-tag">Sertifikat</span>
+              <span class="pc-title">Dasar Web Development</span>
+              <span class="pc-desc">Sertifikat resmi dari Mahir.dev Academy.</span>
+              <span class="pc-cta">Lihat sertifikat <i aria-hidden="true">→</i></span>
+            </span>
+          </button>
+
+          <button type="button" class="project-card" data-category="poster" data-open="sertifikat" aria-haspopup="dialog">
+            <span class="pc-media">
+              <img class="pc-thumb" src="./images/eyJuYW1lIjoiaGFuaWYgYXprYSBhc3N5YW1pbCIsImNvdXJzZSI6ImFxdWF0aWMiLCJkb25vciI6IkluZm9zeXMgRm91bmRhdGlvbiBVU0EifQ==.jpg" alt="" loading="lazy" decoding="async" />
+            </span>
+            <span class="pc-body">
+              <span class="pc-tag">Sertifikat</span>
+              <span class="pc-title">Sertifikat</span>
+              <span class="pc-desc">Ini adalah foto sertifikat saya.</span>
+              <span class="pc-cta">Lihat foto <i aria-hidden="true">→</i></span>
+            </span>
+          </button>
+
+        </div>
+
+        <p class="empty-state" id="emptyState" hidden>Belum ada project di kategori ini.</p>
+      </div>
+    </section>
+
+    <section id="gallery" class="section">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">MY MEMORIES</p>
+          <h2 class="section-title">Kegiatan Saya Selama Liburan</h2>
+          <p class="section-desc">Dokumentasi kegiatan saya selama liburan.</p>
+          <div class="divider"></div>
+        </header>
+
+        <div class="gallery-more">
+          <button type="button" class="btn btn-primary" id="galleryToggle" aria-expanded="false" aria-controls="galleryGrid">Lihat Galeri Kegiatan</button>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid" hidden>
+
+          <figure class="g-item" data-type="image" data-src="./images/bantu masak.jpeg">
+            <button type="button" class="g-btn" aria-label="Perbesar foto: Bikin martabak telor guys">
+              <img src="./images/bantu masak.jpeg" alt="Bikin martabak telor guys" loading="lazy" decoding="async" />
+            </button>
+            <figcaption>Bikin martabak telor guys</figcaption>
+          </figure>
+
+          <figure class="g-item" data-type="image" data-src="./images/bantu masak 2.jpeg">
+            <button type="button" class="g-btn" aria-label="Perbesar foto: Masak telor orak arik">
+              <img src="./images/bantu masak 2.jpeg" alt="Masak telor orak arik" loading="lazy" decoding="async" />
+            </button>
+            <figcaption>Masak telor orak arik</figcaption>
+          </figure>
+
+          <figure class="g-item" data-type="image" data-src="./images/bantu masak 5.jpeg">
+            <button type="button" class="g-btn" aria-label="Perbesar foto: Masak telor orak arik">
+              <img src="./images/bantu masak 5.jpeg" alt="Masak telor orak arik" loading="lazy" decoding="async" />
+            </button>
+            <figcaption>Masak telor orak arik</figcaption>
+          </figure>
+
+          <figure class="g-item" data-type="image" data-src="./images/bantu masak 3.jpeg">
+            <button type="button" class="g-btn" aria-label="Perbesar foto: Masak kangkung maknyuus">
+              <img src="./images/bantu masak 3.jpeg" alt="Masak kangkung maknyuus" loading="lazy" decoding="async" />
+            </button>
+            <figcaption>Masak kangkung maknyuus</figcaption>
+          </figure>
+
+          <figure class="g-item" data-type="image" data-src="./images/bantu masak 4.jpeg">
+            <button type="button" class="g-btn" aria-label="Perbesar foto: Masak kentang">
+              <img src="./images/bantu masak 4.jpeg" alt="Masak kentang" loading="lazy" decoding="async" />
+            </button>
+            <figcaption>Masak kentang</figcaption>
+          </figure>
+
+          <figure class="g-item" data-type="image" data-src="./images/kajian ofline.jpeg">
+            <button type="button" class="g-btn" aria-label="Perbesar foto: Kajian offline">
+              <img src="./images/kajian ofline.jpeg" alt="Kajian offline" loading="lazy" decoding="async" />
+            </button>
+            <figcaption>Kajian offline</figcaption>
+          </figure>
+
+          <figure class="g-item" data-type="image" data-src="./images/kajian online 1.jpeg">
+            <button type="button" class="g-btn" aria-label="Perbesar foto: Kajian online 1">
+              <img src="./images/kajian online 1.jpeg" alt="Kajian online 1" loading="lazy" decoding="async" />
+            </button>
+            <figcaption>Kajian online 1</figcaption>
+          </figure>
+
+          <figure class="g-item" data-type="image" data-src="./images/kajian online 2.jpeg">
+            <button type="button" class="g-btn" aria-label="Perbesar foto: Kajian online 2">
+              <img src="./images/kajian online 2.jpeg" alt="Kajian online 2" loading="lazy" decoding="async" />
+            </button>
+            <figcaption>Kajian online 2</figcaption>
+          </figure>
+
+          <figure class="g-item" data-type="image" data-src="./images/ngajak orang shalat 4.jpeg">
+            <button type="button" class="g-btn" aria-label="Perbesar foto: Ngajak orang shalat 4">
+              <img src="./images/ngajak orang shalat 4.jpeg" alt="Ngajak orang shalat 4" loading="lazy" decoding="async" />
+            </button>
+            <figcaption>Ngajak orang shalat 4</figcaption>
+          </figure>
+
+          <figure class="g-item" data-type="image" data-src="./images/ngajak orang shalat 5.jpeg">
+            <button type="button" class="g-btn" aria-label="Perbesar foto: Ngajak orang shalat 5">
+              <img src="./images/ngajak orang shalat 5.jpeg" alt="Ngajak orang shalat 5" loading="lazy" decoding="async" />
+            </button>
+            <figcaption>Ngajak orang shalat 5</figcaption>
+          </figure>
+
+          <figure class="g-item" data-type="image" data-src="./images/salim sama om.jpeg">
+            <button type="button" class="g-btn" aria-label="Perbesar foto: Salim sama om">
+              <img src="./images/salim sama om.jpeg" alt="Salim sama om" loading="lazy" decoding="async" />
+            </button>
+            <figcaption>Salim sama om</figcaption>
+          </figure>
+
+          <figure class="g-item" data-type="image" data-src="./images/setoran 1 juz sama adek.jpeg">
+            <button type="button" class="g-btn" aria-label="Perbesar foto: Setoran 1 juz sama adek">
+              <img src="./images/setoran 1 juz sama adek.jpeg" alt="Setoran 1 juz sama adek" loading="lazy" decoding="async" />
+            </button>
+            <figcaption>Setoran 1 juz sama adek</figcaption>
+          </figure>
+
+          <figure class="g-item" data-type="video" data-src="./images/ngajak orang shlat 1.mp4">
+            <button type="button" class="g-btn" aria-label="Putar video: Ngajak orang shalat 1">
+              <video src="./images/ngajak orang shlat 1.mp4#t=0.1" muted playsinline preload="metadata" tabindex="-1"></video>
+              <span class="play-badge" aria-hidden="true"></span>
+            </button>
+            <figcaption>Ngajak orang shalat 1</figcaption>
+          </figure>
+
+          <figure class="g-item" data-type="video" data-src="./images/ngajak orang shalat 2.mp4">
+            <button type="button" class="g-btn" aria-label="Putar video: Ngajak orang shalat 2">
+              <video src="./images/ngajak orang shalat 2.mp4#t=0.1" muted playsinline preload="metadata" tabindex="-1"></video>
+              <span class="play-badge" aria-hidden="true"></span>
+            </button>
+            <figcaption>Ngajak orang shalat 2</figcaption>
+          </figure>
+
+          <figure class="g-item" data-type="video" data-src="./images/ngajak orang shlat 3.mp4">
+            <button type="button" class="g-btn" aria-label="Putar video: Ngajak orang shalat 3">
+              <video src="./images/ngajak orang shlat 3.mp4#t=0.1" muted playsinline preload="metadata" tabindex="-1"></video>
+              <span class="play-badge" aria-hidden="true"></span>
+            </button>
+            <figcaption>Ngajak orang shalat 3</figcaption>
+          </figure>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== KONTAK ===================== -->
+    <section id="contact" class="section section--alt">
+      <div class="container">
+        <header class="section-head">
+          <h2 class="section-title">KONTAK SAYA</h2>
+          <div class="divider"></div>
+        </header>
+
+        <div class="contact-card">
+          <form id="contactForm" novalidate>
+            <div class="field">
+              <label for="formName">Nama Lengkap</label>
+              <input type="text" id="formName" name="name" placeholder="Nama Lengkap" autocomplete="name" required aria-describedby="err-name" aria-invalid="false" />
+              <p class="field-error" id="err-name"></p>
+            </div>
+
+            <div class="field">
+              <label for="formEmail">Email</label>
+              <input type="email" id="formEmail" name="email" placeholder="Email" autocomplete="email" required aria-describedby="err-email" aria-invalid="false" />
+              <p class="field-error" id="err-email"></p>
+            </div>
+
+            <div class="field">
+              <label for="formMessage">Pesan Anda</label>
+              <textarea id="formMessage" name="message" rows="5" placeholder="Pesan Anda" required aria-describedby="err-message" aria-invalid="false"></textarea>
+              <p class="field-error" id="err-message"></p>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Kirim</button>
+            <p class="form-hint">Pesan akan dikirim lewat WhatsApp.</p>
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    &copy; <span id="year">2026</span> Hanif Azka. All Rights Reserved.
+  </footer>
+
+  <!-- ===================== MODAL PROJECT ===================== -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-dialog" id="modalDialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1">
+      <button type="button" class="icon-btn modal-close" aria-label="Tutup" data-close>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+      </button>
+      <div class="modal-head">
+        <h3 id="modalTitle"></h3>
+        <p id="modalDesc"></p>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- ===================== LIGHTBOX GALERI ===================== -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <div class="lb-backdrop" data-lb-close></div>
+
+    <figure class="lb-figure" role="dialog" aria-modal="true" aria-label="Galeri kegiatan" tabindex="-1">
+      <div class="lb-stage" id="lbStage"></div>
+      <figcaption>
+        <span id="lbCaption"></span>
+        <span class="lb-count" id="lbCount"></span>
+      </figcaption>
+    </figure>
+
+    <button type="button" class="lb-btn lb-close" id="lbClose" aria-label="Tutup" data-lb-close>
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+    </button>
+    <button type="button" class="lb-btn lb-prev" id="lbPrev" aria-label="Sebelumnya">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+    </button>
+    <button type="button" class="lb-btn lb-next" id="lbNext" aria-label="Berikutnya">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+    </button>
+  </div>
+
+  <!-- ===================== BACK TO TOP ===================== -->
+  <button type="button" class="to-top" id="toTop" aria-label="Kembali ke atas">
+    <svg class="ring" viewBox="0 0 50 50" aria-hidden="true">
+      <circle class="ring-bg" cx="25" cy="25" r="20" />
+      <circle class="ring-fg" cx="25" cy="25" r="20" />
+    </svg>
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
+  </button>
+</body>
+</html>
