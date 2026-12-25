@@ -17,9 +17,6 @@
 (() => {
   "use strict";
 
-  /* =======================================================
-     1. HELPER & DATA
-  ======================================================= */
   const $ = (selector, ctx = document) => ctx.querySelector(selector);
   const $$ = (selector, ctx = document) => Array.from(ctx.querySelectorAll(selector));
   const root = document.documentElement;
@@ -38,14 +35,14 @@
     return node;
   };
 
-  // Kunci scroll halaman (dipakai modal & lightbox)
+
   let lockCount = 0;
   const lockScroll = (on) => {
     lockCount = Math.max(0, lockCount + (on ? 1 : -1));
     root.classList.toggle("no-scroll", lockCount > 0);
   };
 
-  // Jebakan fokus untuk dialog
+
   const FOCUSABLE = 'a[href], button:not([disabled]), input, textarea, select, [tabindex]:not([tabindex="-1"])';
   const trapFocus = (container, event) => {
     const nodes = $$(FOCUSABLE, container).filter((n) => n.getClientRects().length > 0);
@@ -66,7 +63,7 @@
     }
   };
 
-  // Data video & project untuk modal
+
   const yt = (id, title) => ({ provider: "youtube", id, title });
   const drive = (id, title) => ({ provider: "drive", id, title });
 
@@ -158,9 +155,7 @@
     },
   };
 
-  /* =======================================================
-     2. TEMA (DARK / LIGHT)
-  ======================================================= */
+  
   const themeToggle = $("#themeToggle");
   const themeMeta = $('meta[name="theme-color"]');
 
@@ -184,7 +179,6 @@
   });
   applyTheme(root.getAttribute("data-theme") === "light" ? "light" : "dark", false);
 
-  /* ---------- WARNA TEMA ---------- */
   const colorDots = $$(".color-picker button");
 
   const applyAccent = (color, save) => {
@@ -218,9 +212,7 @@
     applyAccent(known ? savedAccent : colorDots[0].dataset.color, false);
   }
 
-  /* =======================================================
-     3. NAVBAR MOBILE
-  ======================================================= */
+
   const navbar = $("#navbar");
   const navLinks = $("#navLinks");
   const hamburger = $("#hamburger");
@@ -243,9 +235,7 @@
     if (window.innerWidth > 820) setMenu(false);
   });
 
-  /* =======================================================
-     4. TYPING ANIMATION
-  ======================================================= */
+  
   const typingEl = $("#typing");
   const roles = ["Programmer", "Web Developer", "UI Designer"];
 
@@ -279,9 +269,7 @@
     tick();
   }
 
-  /* =======================================================
-     5. SCROLL: PROGRESS, SCROLL-SPY, BACK TO TOP
-  ======================================================= */
+  
   const progressBar = $("#scrollProgress");
   const toTop = $("#toTop");
   const ringFg = $(".ring-fg", toTop);
@@ -331,9 +319,7 @@
   });
   updateOnScroll();
 
-  /* =======================================================
-     6. SCROLL REVEAL
-  ======================================================= */
+  
   const initReveal = () => {
     if (reducedMotion || !("IntersectionObserver" in window)) return;
 
@@ -367,9 +353,7 @@
     });
   };
 
-  /* =======================================================
-     7. PROJECT FILTER
-  ======================================================= */
+  
   const chips = $$(".chip");
   const projectCards = $$("#projectGrid [data-category]");
   const emptyState = $("#emptyState");
@@ -402,9 +386,7 @@
     });
   });
 
-  /* =======================================================
-     8. MODAL PROJECT
-  ======================================================= */
+  
   const modal = $("#modal");
   const modalDialog = $("#modalDialog");
   const modalTitle = $("#modalTitle");
@@ -502,9 +484,7 @@
     if (e.target.closest("[data-close]") && modal.contains(e.target)) closeModal();
   });
 
-  /* =======================================================
-     9. LIGHTBOX GALERI
-  ======================================================= */
+  
   const galleryGrid = $("#galleryGrid");
   const lightbox = $("#lightbox");
   const lbStage = $("#lbStage");
@@ -593,9 +573,7 @@
     { passive: true }
   );
 
-  /* =======================================================
-     10. GALERI: BUKA & TUTUP
-  ======================================================= */
+  
   const galleryToggle = $("#galleryToggle");
   const totalGallery = $$(".g-item", galleryGrid).length;
 
@@ -624,9 +602,6 @@
     }
   });
 
-  /* =======================================================
-     11. FORM KONTAK (dikirim lewat WhatsApp)
-  ======================================================= */
   const form = $("#contactForm");
   const fields = { name: $("#formName"), email: $("#formEmail"), message: $("#formMessage") };
   const formStatus = $("#formStatus");
@@ -688,9 +663,6 @@
     Object.keys(fields).forEach((key) => setError(key, ""));
   });
 
-  /* =======================================================
-     12. KEYBOARD GLOBAL & INIT
-  ======================================================= */
   document.addEventListener("keydown", (e) => {
     if (lightbox.classList.contains("is-open")) {
       if (e.key === "Escape") closeLightbox();
